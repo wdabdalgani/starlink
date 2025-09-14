@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن تشاد - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .about-chad-page {
+            padding-top: 100px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero-section p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .stats-section {
+            background: #1e3c72;
+            color: white;
+            padding: 80px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .content-section {
+            padding: 80px 0;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        .content-text h2 {
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        .content-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        .content-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .content-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .features-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .testimonials-section {
+            padding: 80px 0;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 4rem;
+            color: #1e3c72;
+            opacity: 0.3;
+        }
+        .testimonial-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-info h4 {
+            color: #1e3c72;
+            margin-bottom: 0.2rem;
+        }
+        .author-info p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .gallery-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem 1rem 1rem;
+        }
+        .gallery-caption h4 {
+            margin-bottom: 0.5rem;
+        }
+        .gallery-caption p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-cta {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #ffd700;
+            color: #1e3c72;
+        }
+        .btn-primary:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+        .timeline-section {
+            padding: 80px 0;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1e3c72;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+        }
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -20px;
+            border-left-color: white;
+        }
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -20px;
+            border-right-color: white;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #1e3c72;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .timeline-year {
+            color: #1e3c72;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-title {
+            color: #1e3c72;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .timeline-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 3rem;
+                padding-right: 0;
+            }
+            .timeline-dot {
+                left: 20px;
+            }
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -20px;
+                border-right-color: white;
+                border-left-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link active">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>تشاد وستارلينك</h1>
+            <p>اكتشف كيف يساهم ستارلينك في تطوير البنية التحتية الرقمية في تشاد وربط المجتمعات الريفية بالعالم الرقمي</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">إحصائيات ستارلينك في تشاد</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">مدينة مغطاة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">عميل نشط</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">معدل الرضا</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">دعم فني</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>تشاد والثورة الرقمية</h2>
+                    <p>تشاد، البلد الواقع في قلب أفريقيا، تشهد تحولاً رقمياً كبيراً بفضل تقنيات ستارلينك. مع مساحة تزيد عن 1.2 مليون كيلومتر مربع، تواجه تشاد تحديات كبيرة في ربط المجتمعات النائية بالإنترنت.</p>
+                    <p>ستارلينك يوفر حلاً ثورياً لهذه التحديات، حيث يصل إلى المناطق الريفية البعيدة التي كانت محرومة من خدمات الإنترنت التقليدية. هذا يساهم في تطوير التعليم، الصحة، والاقتصاد المحلي.</p>
+                    <p>من المزارع في الجنوب إلى القرى في الشمال، ستارلينك يربط تشاد بالعالم الرقمي ويوفر فرصاً جديدة للنمو والتنمية.</p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="تشاد والثورة الرقمية">
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="المناطق الريفية">
+                </div>
+                <div class="content-text">
+                    <h2>تأثير ستارلينك على المناطق الريفية</h2>
+                    <p>في المناطق الريفية في تشاد، حيث كانت خدمات الإنترنت التقليدية محدودة أو غير موجودة، أصبح ستارلينك شريان الحياة الرقمي. المزارعون يمكنهم الآن الوصول إلى معلومات الطقس، أسعار السوق، والتقنيات الزراعية الحديثة.</p>
+                    <p>المدارس في القرى النائية تستفيد من الإنترنت للوصول إلى موارد تعليمية عالمية، مما يحسن جودة التعليم ويفتح آفاقاً جديدة للطلاب.</p>
+                    <p>المراكز الصحية الريفية يمكنها الآن التواصل مع المستشفيات الكبيرة للحصول على استشارات طبية متخصصة، مما ينقذ الأرواح ويحسن الرعاية الصحية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">مميزات ستارلينك في تشاد</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>تغطية شاملة</h3>
+                    <p>ستارلينك يغطي جميع أنحاء تشاد، من العاصمة انجمينا إلى أبعد القرى في الصحراء</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>سرعة عالية</h3>
+                    <p>إنترنت عالي السرعة يصل إلى 500 ميجابت في الثانية، حتى في المناطق النائية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>موثوقية عالية</h3>
+                    <p>خدمة مستقرة وموثوقة تعمل في جميع الظروف الجوية والمناخية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>سهولة التركيب</h3>
+                    <p>تركيب سهل وسريع لا يتطلب بنية تحتية معقدة أو حفر في الأرض</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>أسعار معقولة تناسب جميع الفئات الاجتماعية في تشاد</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم محلي</h3>
+                    <p>فريق دعم فني محلي يتحدث العربية والفرنسية ويفهم احتياجات المجتمع التشادي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">رحلة ستارلينك في تشاد</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-title">بداية الرحلة</div>
+                        <div class="timeline-description">تم إطلاق ستارلينك في تشاد مع التركيز على العاصمة انجمينا والمدن الكبرى</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-title">التوسع الجغرافي</div>
+                        <div class="timeline-description">تم توسيع الخدمة لتشمل 10 مدن إضافية في جميع أنحاء البلاد</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">الوصول للريف</div>
+                        <div class="timeline-description">تم إطلاق برنامج خاص لتوصيل الخدمة للمناطق الريفية والنائية</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">الشراكات المحلية</div>
+                        <div class="timeline-description">تم إبرام شراكات مع المؤسسات المحلية لتقديم خدمات مخصصة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">آراء عملائنا</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        ستارلينك غير حياتنا في القرية. الآن يمكننا الوصول إلى الإنترنت بسرعة عالية وموثوقة. أطفالي يستطيعون الدراسة عبر الإنترنت وأنا أستطيع إدارة مزرعتي بشكل أفضل.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="العميل" class="author-image">
+                        <div class="author-info">
+                            <h4>أحمد محمد</h4>
+                            <p>مزارع - منطقة موندو</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        كمعلمة في مدرسة ريفية، ستارلينك ساعدني في تحسين جودة التعليم. الآن يمكنني استخدام الموارد التعليمية الحديثة وتواصل مع زملائي في المدن الكبرى.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="العميل" class="author-image">
+                        <div class="author-info">
+                            <h4>فاطمة علي</h4>
+                            <p>معلمة - منطقة ساره</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        كطبيب في مركز صحي ريفي، ستارلينك مكنني من التواصل مع المستشفيات الكبيرة للحصول على استشارات طبية متخصصة. هذا ينقذ الأرواح ويحسن الرعاية الصحية.
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="العميل" class="author-image">
+                        <div class="author-info">
+                            <h4>د. محمد حسن</h4>
+                            <p>طبيب - منطقة أبيشي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">ستارلينك في تشاد</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="ستارلينك في الريف">
+                    <div class="gallery-caption">
+                        <h4>ستارلينك في المناطق الريفية</h4>
+                        <p>ربط القرى النائية بالعالم الرقمي</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="ستارلينك في المدارس">
+                    <div class="gallery-caption">
+                        <h4>التعليم الرقمي</h4>
+                        <p>تحسين جودة التعليم في المدارس الريفية</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="ستارلينك في المراكز الصحية">
+                    <div class="gallery-caption">
+                        <h4>الرعاية الصحية</h4>
+                        <p>تحسين الخدمات الطبية في المناطق النائية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>انضم إلى الثورة الرقمية في تشاد</h2>
+            <p>اكتشف كيف يمكن لستارلينك أن يحول حياتك ويوفر لك فرصاً جديدة للنمو والتنمية</p>
+            <div class="cta-buttons">
+                <a href="devices.html" class="btn-cta btn-primary">اكتشف الأجهزة</a>
+                <a href="subscriptions.html" class="btn-cta btn-secondary">اختر خطتك</a>
+                <a href="support.html" class="btn-cta btn-secondary">احصل على الدعم</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.feature-card, .testimonial-card, .gallery-item, .timeline-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Add hover effects to gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add click functionality to gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const caption = this.querySelector('.gallery-caption');
+                
+                // Create modal or lightbox effect
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    cursor: pointer;
+                `;
+                
+                const modalImg = document.createElement('img');
+                modalImg.src = img.src;
+                modalImg.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    object-fit: contain;
+                `;
+                
+                modal.appendChild(modalImg);
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

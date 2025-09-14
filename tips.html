@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النصائح التوعوية - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .tips-page {
+            padding-top: 100px;
+        }
+        .tips-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .tips-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .tips-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .categories-section {
+            padding: 80px 0;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        .category-icon {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .category-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .category-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .tips-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .tip-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+        .tip-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        .tip-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .tip-content {
+            padding: 1.5rem;
+        }
+        .tip-category {
+            color: #1e3c72;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .tip-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+        .tip-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .tip-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .tip-read-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tip-difficulty {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .difficulty-easy { color: #4CAF50; }
+        .difficulty-medium { color: #ff9800; }
+        .difficulty-hard { color: #f44336; }
+        .tutorials-section {
+            padding: 80px 0;
+        }
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .tutorial-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+        }
+        .tutorial-video {
+            position: relative;
+            height: 200px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .play-button:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        .tutorial-content {
+            padding: 1.5rem;
+        }
+        .tutorial-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+        .tutorial-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .tutorial-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .faq-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1e3c72;
+            transition: background 0.3s ease;
+        }
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-icon.rotated {
+            transform: rotate(180deg);
+        }
+        .search-section {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: #1e3c72;
+        }
+        .search-btn {
+            padding: 12px 25px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .filter-section {
+            padding: 40px 0;
+            background: #f8f9fa;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #1e3c72;
+            background: transparent;
+            color: #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .troubleshooting-section {
+            padding: 80px 0;
+        }
+        .troubleshooting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .troubleshooting-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #1e3c72;
+        }
+        .troubleshooting-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .troubleshooting-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .solution-steps {
+            list-style: none;
+            padding: 0;
+        }
+        .solution-steps li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .solution-steps li:before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            background: #1e3c72;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .solution-steps {
+            counter-reset: step-counter;
+        }
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-cta {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #ffd700;
+            color: #1e3c72;
+        }
+        .btn-primary:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link active">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Tips Hero -->
+    <section class="tips-hero">
+        <div class="container">
+            <h1>النصائح التوعوية</h1>
+            <p>تعلم كيفية استخدام ستارلينك بشكل صحيح وحل المشاكل الشائعة</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <h2>ابحث عن النصائح</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن نصائح أو مشاكل...">
+                <button class="search-btn" onclick="searchTips()">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">فئات النصائح</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterTips('installation')">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>التركيب</h3>
+                    <p>نصائح لتركيب جهاز ستارلينك بشكل صحيح وآمن</p>
+                </div>
+                <div class="category-card" onclick="filterTips('maintenance')">
+                    <div class="category-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>الصيانة</h3>
+                    <p>كيفية الحفاظ على جهازك في أفضل حالة</p>
+                </div>
+                <div class="category-card" onclick="filterTips('troubleshooting')">
+                    <div class="category-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>حل المشاكل</h3>
+                    <p>حلول للمشاكل الشائعة التي قد تواجهها</p>
+                </div>
+                <div class="category-card" onclick="filterTips('optimization')">
+                    <div class="category-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>التحسين</h3>
+                    <p>نصائح لتحسين أداء الإنترنت وسرعته</p>
+                </div>
+                <div class="category-card" onclick="filterTips('safety')">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>الأمان</h3>
+                    <p>نصائح أمنية لحماية شبكتك وبياناتك</p>
+                </div>
+                <div class="category-card" onclick="filterTips('usage')">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>الاستخدام</h3>
+                    <p>كيفية الاستفادة القصوى من خدمات ستارلينك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">جميع النصائح</button>
+                <button class="filter-btn" data-filter="installation">التركيب</button>
+                <button class="filter-btn" data-filter="maintenance">الصيانة</button>
+                <button class="filter-btn" data-filter="troubleshooting">حل المشاكل</button>
+                <button class="filter-btn" data-filter="optimization">التحسين</button>
+                <button class="filter-btn" data-filter="safety">الأمان</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">النصائح المفيدة</h2>
+            <div class="tips-grid" id="tipsGrid">
+                <!-- Tip 1 -->
+                <div class="tip-card" data-category="installation">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="تركيب ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">التركيب</div>
+                        <h3 class="tip-title">كيفية تركيب جهاز ستارلينك بشكل صحيح</h3>
+                        <p class="tip-description">تعلم الخطوات الصحيحة لتركيب جهاز ستارلينك لضمان أفضل أداء</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>5 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-easy">
+                                <i class="fas fa-star"></i>
+                                <span>سهل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="tip-card" data-category="maintenance">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="صيانة ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">الصيانة</div>
+                        <h3 class="tip-title">نصائح للعناية بجهاز ستارلينك</h3>
+                        <p class="tip-description">كيفية الحفاظ على جهازك نظيفاً ومحمياً من العوامل الجوية</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>3 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-easy">
+                                <i class="fas fa-star"></i>
+                                <span>سهل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="tip-card" data-category="troubleshooting">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="حل مشاكل ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">حل المشاكل</div>
+                        <h3 class="tip-title">حل مشكلة انقطاع الإنترنت</h3>
+                        <p class="tip-description">خطوات بسيطة لحل مشكلة انقطاع الإنترنت مع ستارلينك</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>7 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-medium">
+                                <i class="fas fa-star"></i>
+                                <span>متوسط</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 4 -->
+                <div class="tip-card" data-category="optimization">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="تحسين ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">التحسين</div>
+                        <h3 class="tip-title">كيفية تحسين سرعة الإنترنت</h3>
+                        <p class="tip-description">نصائح لتحسين سرعة الإنترنت والحصول على أفضل أداء</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>4 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-easy">
+                                <i class="fas fa-star"></i>
+                                <span>سهل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 5 -->
+                <div class="tip-card" data-category="safety">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="أمان ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">الأمان</div>
+                        <h3 class="tip-title">نصائح أمنية لشبكة ستارلينك</h3>
+                        <p class="tip-description">كيفية حماية شبكتك من التهديدات الأمنية</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>6 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-medium">
+                                <i class="fas fa-star"></i>
+                                <span>متوسط</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 6 -->
+                <div class="tip-card" data-category="usage">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="استخدام ستارلينك">
+                    </div>
+                    <div class="tip-content">
+                        <div class="tip-category">الاستخدام</div>
+                        <h3 class="tip-title">الاستفادة القصوى من ستارلينك</h3>
+                        <p class="tip-description">نصائح لاستخدام ستارلينك في مختلف المجالات</p>
+                        <div class="tip-meta">
+                            <div class="tip-read-time">
+                                <i class="fas fa-clock"></i>
+                                <span>8 دقائق</span>
+                            </div>
+                            <div class="tip-difficulty difficulty-easy">
+                                <i class="fas fa-star"></i>
+                                <span>سهل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Section -->
+    <section class="tutorials-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">دروس الفيديو</h2>
+            <div class="tutorials-grid">
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <div class="play-button" onclick="playVideo('tutorial1')">
+                            <i class="fas fa-play" style="color: #1e3c72; font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3 class="tutorial-title">تركيب ستارلينك خطوة بخطوة</h3>
+                        <p class="tutorial-description">دليل شامل لتركيب جهاز ستارلينك من البداية للنهاية</p>
+                        <div class="tutorial-duration">
+                            <i class="fas fa-clock"></i>
+                            <span>15 دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <div class="play-button" onclick="playVideo('tutorial2')">
+                            <i class="fas fa-play" style="color: #1e3c72; font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3 class="tutorial-title">حل مشاكل الاتصال</h3>
+                        <p class="tutorial-description">كيفية تشخيص وحل مشاكل الاتصال الشائعة</p>
+                        <div class="tutorial-duration">
+                            <i class="fas fa-clock"></i>
+                            <span>10 دقائق</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <div class="play-button" onclick="playVideo('tutorial3')">
+                            <i class="fas fa-play" style="color: #1e3c72; font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3 class="tutorial-title">تحسين الأداء</h3>
+                        <p class="tutorial-description">نصائح لتحسين أداء الإنترنت وسرعته</p>
+                        <div class="tutorial-duration">
+                            <i class="fas fa-clock"></i>
+                            <span>12 دقيقة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Troubleshooting Section -->
+    <section class="troubleshooting-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">حل المشاكل الشائعة</h2>
+            <div class="troubleshooting-grid">
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: انقطاع الإنترنت</h3>
+                    <p>إذا انقطع الإنترنت فجأة، جرب هذه الحلول:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من توصيلات الكابلات</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>تحقق من حالة الطقس</li>
+                        <li>اتصل بالدعم الفني</li>
+                    </ol>
+                </div>
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: سرعة الإنترنت بطيئة</h3>
+                    <p>لتحسين سرعة الإنترنت:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من موقع الجهاز</li>
+                        <li>أزل العوائق من أمام الهوائي</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>تحقق من عدد الأجهزة المتصلة</li>
+                    </ol>
+                </div>
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: الجهاز لا يعمل</h3>
+                    <p>إذا لم يعمل الجهاز:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من مصدر الطاقة</li>
+                        <li>تحقق من الكابلات</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>اتصل بالدعم الفني</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف يمكنني تحسين سرعة الإنترنت؟</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>لتحسين سرعة الإنترنت، تأكد من وضع الجهاز في مكان مفتوح مع رؤية واضحة للسماء، وأزل أي عوائق من أمام الهوائي، وتأكد من أن الجهاز محدث بأحدث البرامج.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>متى يجب تنظيف الجهاز؟</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يُنصح بتنظيف الجهاز شهرياً أو عند تراكم الأتربة عليه. استخدم قطعة قماش ناعمة وجافة، وتجنب استخدام المواد الكيميائية القاسية.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>هل يمكن استخدام ستارلينك في الطقس السيء؟</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، ستارلينك مصمم للعمل في جميع الظروف الجوية. قد تظهر انقطاعات قصيرة أثناء العواصف الشديدة، ولكن الخدمة تعود بسرعة بعد انتهاء الطقس السيء.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>كيف يمكنني حماية شبكتي؟</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>لحماية شبكتك، استخدم كلمة مرور قوية، فعّل التشفير، وحدث البرامج بانتظام. تجنب مشاركة كلمة المرور مع الآخرين، واستخدم شبكة منفصلة للضيوف.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>هل تحتاج مساعدة إضافية؟</h2>
+            <p>فريق الدعم الفني لدينا جاهز لمساعدتك في أي وقت</p>
+            <div class="cta-buttons">
+                <a href="support.html" class="btn-cta btn-primary">تواصل مع الدعم</a>
+                <a href="agents.html" class="btn-cta btn-secondary">ابحث عن وكيل</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Search functionality
+        function searchTips() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const tipCards = document.querySelectorAll('.tip-card');
+            
+            tipCards.forEach(card => {
+                const title = card.querySelector('.tip-title').textContent.toLowerCase();
+                const description = card.querySelector('.tip-description').textContent.toLowerCase();
+                const category = card.querySelector('.tip-category').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter functionality
+        function filterTips(category) {
+            // Remove active class from all category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.style.background = 'white';
+            });
+            
+            // Add active class to clicked card
+            event.target.closest('.category-card').style.background = '#f8f9fa';
+            
+            // Filter tip cards
+            const tipCards = document.querySelectorAll('.tip-card');
+            tipCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter tabs functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                const tipCards = document.querySelectorAll('.tip-card');
+                
+                tipCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // FAQ functionality
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(faq => faq.classList.remove('active'));
+                document.querySelectorAll('.faq-icon').forEach(ic => ic.classList.remove('rotated'));
+                
+                // Open current FAQ
+                answer.classList.add('active');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // Video play functionality
+        function playVideo(tutorialId) {
+            alert(`سيتم تشغيل الفيديو: ${tutorialId}`);
+            // Here you would typically open a video modal or redirect to video page
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchTips();
+            }
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.tip-card, .tutorial-card, .troubleshooting-card, .category-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

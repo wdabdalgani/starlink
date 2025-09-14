@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ستارلينك تشاد - أفضل تجربة إنترنت عبر الأقمار الصناعية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <style>
+        .devices-page {
+            padding-top: 100px;
+        }
+        .search-section {
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+            padding: 60px 0;
+            color: white;
+        }
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+        .search-btn {
+            padding: 15px 30px;
+            background: #ffd700;
+            color: #1e3c72;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+        .filter-section {
+            padding: 40px 0;
+            background: #f8f9fa;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #ffffff;
+            background: transparent;
+            color: #ffffff;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #d8b102;
+            color: white;
+        }
+        .devices-section {
+            padding: 60px 0;
+            background-color: black;
+           
+        }
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .device-card {
+            background: rgba(255, 255, 255, 0.121);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .device-card:hover {
+            transform: translateY(-5px);
+        }
+        .device-image {
+              
+            height: 300px;
+            border-radius: 15px;
+            position: relative;
+            padding: 3px;
+        }
+        .device-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+        .device-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .device-info {
+            padding: 2rem;
+            background-color: transparent;
+            background-color: black;
+        }
+        .device-category {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .device-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #010203;
+        }
+        .device-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1861ff;
+            margin-bottom: 1rem;
+        }
+        .device-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .device-features {
+            margin-bottom: 1.5rem;
+        }
+        .device-features h4 {
+            color: #01318b;
+            margin-bottom: 0.5rem;
+        }
+        .device-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .device-features li {
+            padding: 0.3rem 0;
+            color: #666;
+        }
+        .device-features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .device-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-add-cart {
+            flex: 1;
+            background: #c4b700;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-add-cart:hover {
+            background: #eadb0b;
+            transform: translateY(-2px);
+        }
+        .btn-details {
+            background: transparent;
+            color: #e8e8e8;
+            border: 2px solid #c4b700;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-details:hover {
+            background: #c4b700;
+            color: rgb(0, 0, 0);
+        }
+        .cart-widget {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: #cd9d00;
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #84ff6b;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #1e3c72;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .pagination button:hover,
+        .pagination button.active {
+            background: #1e3c72;
+            color: white;
+        }
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+         .support-page {
+            padding-top: 100px;
+            background-color: #000000;
+        }
+        .support-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            background-color: black;
+        }
+        .support-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .support-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .support-options {
+            padding: 80px 0;
+            background-color: rgb(0, 0, 0);
+        }
+        .support-options  h2{
+                color:white;
+            }
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .support-card {
+            background: rgba(255, 255, 255, 0.059);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 33px 1px rgba(255, 255, 255, 0.37);
+            transition: transform 0.3s ease;
+            
+            cursor: pointer;
+        }
+        .support-card:hover {
+            transform: translateY(-5px);
+            transform: scale(1.1);
+              box-shadow: 0 0 33px 1px rgba(255, 255, 255, 0.479);
+              border: 1px solid white;
+        }
+        .support-icon {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .support-card h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        .support-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        .support-card .btn {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            border: 1px solid #fff;
+        }
+        .support-card .btn:hover {
+            background: #ffffff;
+            color:black;
+            transform: translateY(-2px);
+        }
+        .faq-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1e3c72;
+            transition: background 0.3s ease;
+        }
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-icon.rotated {
+            transform: rotate(180deg);
+        }
+        .contact-section {
+            padding: 80px 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .contact-item i {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            width: 30px;
+        }
+        .contact-item div h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        .contact-item div p {
+            color: #666;
+            margin: 0;
+        }
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-form h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1e3c72;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+        }
+        .chat-widget.active {
+            display: flex;
+        }
+        .chat-header {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header h4 {
+            margin: 0;
+        }
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        .message {
+            margin-bottom: 1rem;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .bot-message {
+            background: white;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .user-message {
+            background: #1e3c72;
+            color: white;
+            margin-left: auto;
+        }
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #eee;
+            background: white;
+            border-radius: 0 0 15px 15px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+        .chat-input button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .quick-action {
+            background: #e9ecef;
+            color: #1e3c72;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quick-action:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #4CAF50;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .ticket-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .ticket-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .priority-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .priority-option {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .priority-option.active {
+            border-color: #1e3c72;
+            background: #1e3c72;
+            color: white;
+        }
+        .priority-option.low { border-color: #4CAF50; }
+        .priority-option.medium { border-color: #ff9800; }
+        .priority-option.high { border-color: #f44336; }
+        .priority-option.low.active { background: #4CAF50; }
+        .priority-option.medium.active { background: #ff9800; }
+        .priority-option.high.active { background: #f44336; }
+    </style>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>استمتع بأفضل تجربة إنترنت عبر الأقمار الصناعية في تشاد مع ستارلينك</h1>
+                <p>اكتشف خدماتنا لبيع وصيانة أجهزة ستارلينك مع دعم فني مستمر. نحن أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">اعرف المزيد</a>
+                    <a href="devices.html" class="btn btn-secondary">تسوق الآن</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-slider">
+                    <div class="slide ">
+                        <img src="Imges/nj1.png" alt="ستارلينك في الريف">
+                        <div class="slide-caption">ستارلينك في المناطق الريفية</div>
+                    </div>
+                     <div class="slide">
+                        <img src="Imges/v70.png" alt="ستارلينك في المنازل">
+                        <div class="slide-caption">ستارلينك للمنازل</div>
+                    </div>
+                    <div class="slide ">
+                        <img src="Imges/carStarlink.png" alt="ستارلينك في السيارات">
+                        <div class="slide-caption">ستارلينك للسيارات</div>
+                    </div>
+                    <div class="slide">
+                        <img src="Imges/riff.png" alt="ستارلينك في المنازل">
+                        <div class="slide-caption">ستارلينك للمنازل</div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="Imges/v8.png" alt="ستارلينك في المنازل">
+                        <div class="slide-caption">ستارلينك للمنازل</div>
+                    </div>
+                     
+
+                    <div class="slide">
+                        <img src="Imges/biro.png" alt="ستارلينك في المنازل">
+                        <div class="slide-caption">ستارلينك للمنازل</div>
+                    </div>
+                    <div class="slide active">
+                        <img src="Imges/home.png" alt="ستارلينك في المنازل">
+                        <div class="slide-caption">ستارلينك للمنازل</div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="prev-btn"><i class="fas fa-chevron-right"></i></button>
+                    <button class="next-btn"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>خدماتنا المتميزة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>بيع الأجهزة</h3>
+                    <p>أحدث أجهزة ستارلينك بأسعار تنافسية</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>الصيانة</h3>
+                    <p>خدمات صيانة شاملة مع ضمان الجودة</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم فني 24/7</h3>
+                    <p>دعم فني متواصل على مدار الساعة</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>توصيل سريع</h3>
+                    <p>توصيل إلى أي مكان في تشاد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+<section class="support-options">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 3rem; color: #ffffff;">طرق الدعم المتاحة</h1>
+            <div class="support-grid">
+                <div class="support-card" onclick="openChat()">
+                    <div class="support-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>دردشة مباشرة</h3>
+                    <p>تحدث مع فريق الدعم الفني مباشرة عبر الدردشة المباشرة</p>
+                    <button class="btn">ابدأ المحادثة</button>
+                </div>
+                <div class="support-card" onclick="openPhoneSupport()">
+                    <div class="support-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>دعم هاتفي</h3>
+                    <p>اتصل بنا مباشرة للحصول على دعم فوري عبر الهاتف</p>
+                    <button class="btn">اتصل الآن</button>
+                </div>
+                <div class="support-card" onclick="openVideoSupport()">
+                    <div class="support-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>دعم بالفيديو</h3>
+                    <p>احصل على دعم مرئي لحل المشاكل المعقدة</p>
+                    <button class="btn">ابدأ مكالمة فيديو</button>
+                </div>
+                <div class="support-card" onclick="openTicket()">
+                    <div class="support-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>تذكرة دعم</h3>
+                    <p>أرسل تذكرة دعم للحصول على مساعدة مفصلة</p>
+                    <button class="btn">إنشاء تذكرة</button>
+                </div>
+                <div class="support-card" onclick="openEmailSupport()">
+                    <div class="support-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>دعم بالبريد</h3>
+                    <p>أرسل لنا بريد إلكتروني وسنرد عليك خلال 24 ساعة</p>
+                    <button class="btn">إرسال بريد</button>
+                </div>
+                <div class="support-card" onclick="openRemoteSupport()">
+                    <div class="support-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>دعم عن بُعد</h3>
+                    <p>اسمح لفريق الدعم بالوصول إلى جهازك لحل المشكلة</p>
+                    <button class="btn">بدء الدعم عن بُعد</button>
+                </div>
+            </div>
+        </div>
+    </section>
+     <section class="search-section">
+        <div class="search-container">
+            <h1>أجهزة ستارلينك المتوفرة</h1>
+            <p>اكتشف أحدث أجهزة ستارلينك واختر ما يناسب احتياجاتك</p>
+            <!-- <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن الأجهزة...">
+                <button class="search-btn" onclick="searchDevices()">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div> -->
+        </div>
+    </section>
+    <section class="devices-section">
+        <div class="container">
+            <div class="devices-grid" id="devicesGrid">
+                <!-- Device 1 -->
+                <div class="device-card" data-category="home">
+                    <div class="device-image">
+                        <img src="Imges/devies/mini/full.jpg" alt="ستارلينك للمنازل">
+                        <div class="device-badge">الأكثر مبيعاً</div>
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة المنازل</div>
+                        <h3 class="device-title">ستارلينك للمنازل</h3>
+                        <div class="device-price">$599</div>
+                        <p class="device-description">جهاز ستارلينك المثالي للاستخدام المنزلي مع سرعة إنترنت عالية وموثوقية ممتازة.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 150 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض</li>
+                                <li>سهولة التركيب</li>
+                                <li>مقاوم للعوامل الجوية</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-home', 'ستارلينك للمنازل', '$599')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-home')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 2 -->
+                <div class="device-card" data-category="vehicle">
+                    <div class="device-image">
+                        <img src="Imges/devies/stander/1.jpg" alt="ستارلينك للسيارات">
+                        <div class="device-badge">جديد</div>
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة السيارات</div>
+                        <h3 class="device-title">ستارلينك للسيارات</h3>
+                        <div class="device-price">$2,500</div>
+                        <p class="device-description">حل متقدم للإنترنت في السيارات مع إمكانية التنقل والاستخدام أثناء الحركة.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>إنترنت أثناء التنقل</li>
+                                <li>تركيب سهل على السطح</li>
+                                <li>مقاوم للاهتزاز</li>
+                                <li>بطارية احتياطية</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-vehicle', 'ستارلينك للسيارات', '$2,500')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-vehicle')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 3 -->
+                <div class="device-card" data-category="aircraft">
+                    <div class="device-image">
+                        <img src="Imges/devies/stander act/2.png" alt="ستارلينك للطائرات">
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة الطائرات</div>
+                        <h3 class="device-title">ستارلينك للطائرات</h3>
+                        <div class="device-price">$150,000</div>
+                        <p class="device-description">حل متقدم للطيران التجاري مع إنترنت عالي السرعة للركاب والطاقم.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>إنترنت للطائرات التجارية</li>
+                                <li>سرعة عالية جداً</li>
+                                <li>تغطية عالمية</li>
+                                <li>دعم فني متخصص</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-aircraft', 'ستارلينك للطائرات', '$150,000')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-aircraft')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 4 -->
+                <div class="device-card" data-category="business">
+                    <div class="device-image">
+                        <img src="Imges/devies/interpress/1.png" alt="ستارلينك للأعمال">
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة الأعمال</div>
+                        <h3 class="device-title">ستارلينك للأعمال</h3>
+                        <div class="device-price">$1,200</div>
+                        <p class="device-description">حل مثالي للشركات والمؤسسات مع دعم فني متقدم وموثوقية عالية.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 500 ميجابت/ثانية</li>
+                                <li>دعم متعدد المستخدمين</li>
+                                <li>دعم فني 24/7</li>
+                                <li>ضمان شامل</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-business', 'ستارلينك للأعمال', '$1,200')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-business')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 5 -->
+                <div class="device-card" data-category="home">
+                    <div class="device-image">
+                        <img src="Imges/devies/gen3/1.png" alt="ستارلينك للمنازل - إصدار محسن">
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة المنازل</div>
+                        <h3 class="device-title">ستارلينك للمنازل - إصدار محسن</h3>
+                        <div class="device-price">$799</div>
+                        <p class="device-description">إصدار محسن من ستارلينك للمنازل مع أداء أفضل ومميزات إضافية.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 300 ميجابت/ثانية</li>
+                                <li>هوائي محسن</li>
+                                <li>تصميم أنيق</li>
+                                <li>تطبيق ذكي للتحكم</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-home-pro', 'ستارلينك للمنازل - إصدار محسن', '$799')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-home-pro')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device 6 -->
+                <div class="device-card" data-category="vehicle">
+                    <div class="device-image">
+                        <img src="Imges/devies/gen 2/1.png" alt="ستارلينك للشاحنات">
+                    </div>
+                    <div class="device-info">
+                        <div class="device-category">أجهزة السيارات</div>
+                        <h3 class="device-title">ستارلينك للشاحنات</h3>
+                        <div class="device-price">$3,500</div>
+                        <p class="device-description">حل متخصص للشاحنات التجارية مع إنترنت موثوق للرحلات الطويلة.</p>
+                        <div class="device-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>مصمم للشاحنات التجارية</li>
+                                <li>مقاوم للاهتزاز الشديد</li>
+                                <li>بطارية طويلة الأمد</li>
+                                <li>دعم GPS</li>
+                            </ul>
+                        </div>
+                        <div class="device-actions">
+                            <button class="btn-add-cart" onclick="addToCart('starlink-truck', 'ستارلينك للشاحنات', '$3,500')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showDeviceDetails('starlink-truck')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button onclick="changePage(-1)" disabled="" id="prevBtn">السابق</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button onclick="changePage(1)" id="nextBtn">التالي</button>
+            </div>
+        </div>
+    </section>
+    <!-- Agents Section -->
+    <section class="agents">
+        <div class="container">
+            <h2>وكلاؤنا المعتمدون</h2>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">جميع المناطق</button>
+                <button class="filter-btn" data-filter="ndjamena">انجمينا</button>
+                <button class="filter-btn" data-filter="moundou">موندو</button>
+                <button class="filter-btn" data-filter="sarh">ساره</button>
+                <button class="filter-btn" data-filter="abeche">أبيشي</button>
+            </div>
+            <div class="agents-grid">
+                <div class="agent-card" data-region="ndjamena">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                    </div>
+                    <div class="agent-info">
+                        <h3>أحمد محمد</h3>
+                        <p class="agent-location">انجمينا - حي شارع الرئيسي</p>
+                        <p class="agent-phone">+235 123 456 789</p>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-card" data-region="moundou">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                    </div>
+                    <div class="agent-info">
+                        <h3>فاطمة علي</h3>
+                        <p class="agent-location">موندو - حي المركز التجاري</p>
+                        <p class="agent-phone">+235 987 654 321</p>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-card" data-region="sarh">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="الوكيل">
+                    </div>
+                    <div class="agent-info">
+                        <h3>محمد حسن</h3>
+                        <p class="agent-location">ساره - حي السوق الكبير</p>
+                        <p class="agent-phone">+235 555 123 456</p>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+  
+    <!-- Support Section -->
+    <section class="support">
+        <div class="container">
+            <div class="support-content">
+                <div class="support-text">
+                    <h2>دعم فني فوري</h2>
+                    <p>فريقنا متاح على مدار الساعة لمساعدتك في أي مشكلة تواجهها مع أجهزة ستارلينك</p>
+                    <div class="support-features">
+                        <div class="support-feature">
+                            <i class="fas fa-comments"></i>
+                            <span>دردشة مباشرة 24/7</span>
+                        </div>
+                        <div class="support-feature">
+                            <i class="fas fa-phone"></i>
+                            <span>دعم هاتفي فوري</span>
+                        </div>
+                        <div class="support-feature">
+                            <i class="fas fa-video"></i>
+                            <span>دعم بالفيديو</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="openSupportChat()">ابدأ المحادثة</button>
+                </div>
+                <div class="support-image">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="الدعم الفني">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+<section class="troubleshooting-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #ffffff;">حل المشاكل الشائعة</h2>
+            <div class="troubleshooting-grid">
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: انقطاع الإنترنت</h3>
+                    <p>إذا انقطع الإنترنت فجأة، جرب هذه الحلول:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من توصيلات الكابلات</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>تحقق من حالة الطقس</li>
+                        <li>اتصل بالدعم الفني</li>
+                    </ol>
+                </div>
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: سرعة الإنترنت بطيئة</h3>
+                    <p>لتحسين سرعة الإنترنت:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من موقع الجهاز</li>
+                        <li>أزل العوائق من أمام الهوائي</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>تحقق من عدد الأجهزة المتصلة</li>
+                    </ol>
+                </div>
+                <div class="troubleshooting-card">
+                    <h3>مشكلة: الجهاز لا يعمل</h3>
+                    <p>إذا لم يعمل الجهاز:</p>
+                    <ol class="solution-steps">
+                        <li>تحقق من مصدر الطاقة</li>
+                        <li>تحقق من الكابلات</li>
+                        <li>أعد تشغيل الجهاز</li>
+                        <li>اتصل بالدعم الفني</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Support Chat Widget -->
+    <div id="support-chat" class="support-chat">
+        <div class="chat-header">
+            <h4>الدعم الفني</h4>
+            <button class="close-chat" onclick="closeSupportChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                <p>مرحباً! كيف يمكنني مساعدتك اليوم؟</p>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="اكتب رسالتك هنا...">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="ai-recommendations.js"></script>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملحقات ستارلينك - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .accessories-page {
+            padding-top: 100px;
+        }
+        .accessories-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .accessories-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .accessories-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .accessories-section {
+            padding: 80px 0;
+        }
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .category-tab {
+            padding: 12px 25px;
+            border: 2px solid #1e3c72;
+            background: transparent;
+            color: #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .category-tab.active,
+        .category-tab:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .accessory-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .accessory-card:hover {
+            transform: translateY(-5px);
+        }
+        .accessory-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .accessory-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .accessory-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .accessory-info {
+            padding: 1.5rem;
+        }
+        .accessory-category {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .accessory-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+        .accessory-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+        .accessory-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        .accessory-features {
+            margin-bottom: 1.5rem;
+        }
+        .accessory-features h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .accessory-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .accessory-features li {
+            padding: 0.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .accessory-features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .accessory-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-add-cart {
+            flex: 1;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .btn-add-cart:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .btn-details {
+            background: transparent;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .btn-details:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .compatibility-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        .compatibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .compatibility-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .compatibility-icon {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .compatibility-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .compatibility-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .search-section {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: #1e3c72;
+        }
+        .search-btn {
+            padding: 12px 25px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link active">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Accessories Hero -->
+    <section class="accessories-hero">
+        <div class="container">
+            <h1>ملحقات ستارلينك</h1>
+            <p>اكتشف مجموعة واسعة من الملحقات والأدوات لتحسين تجربة ستارلينك</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <h2>ابحث عن الملحقات</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن الملحقات...">
+                <button class="search-btn" onclick="searchAccessories()">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section class="accessories-section">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">جميع الملحقات</button>
+                <button class="category-tab" data-category="antennas">الهوائيات</button>
+                <button class="category-tab" data-category="cables">الكابلات</button>
+                <button class="category-tab" data-category="mounts">الحوامل</button>
+                <button class="category-tab" data-category="routers">أجهزة التوجيه</button>
+                <button class="category-tab" data-category="tools">الأدوات</button>
+            </div>
+
+            <div class="accessories-grid" id="accessoriesGrid">
+                <!-- Antenna Accessories -->
+                <div class="accessory-card" data-category="antennas">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="هوائي إضافي">
+                        <div class="accessory-badge">الأكثر مبيعاً</div>
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الهوائيات</div>
+                        <h3 class="accessory-title">هوائي إضافي</h3>
+                        <div class="accessory-price">$150</div>
+                        <p class="accessory-description">هوائي إضافي لتحسين الإشارة في المناطق الضعيفة</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>تحسين الإشارة بنسبة 30%</li>
+                                <li>مقاوم للعوامل الجوية</li>
+                                <li>سهولة التركيب</li>
+                                <li>ضمان لمدة سنة</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('antenna-extra', 'هوائي إضافي', '$150')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('antenna-extra')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cable Accessories -->
+                <div class="accessory-card" data-category="cables">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="كابل طويل">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الكابلات</div>
+                        <h3 class="accessory-title">كابل طويل 50 متر</h3>
+                        <div class="accessory-price">$45</div>
+                        <p class="accessory-description">كابل طويل للتركيب في الأماكن البعيدة عن الجهاز</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>طول 50 متر</li>
+                                <li>مقاوم للعوامل الجوية</li>
+                                <li>جودة عالية</li>
+                                <li>سهولة التركيب</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('cable-50m', 'كابل طويل 50 متر', '$45')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('cable-50m')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accessory-card" data-category="cables">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="كابل قصير">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الكابلات</div>
+                        <h3 class="accessory-title">كابل قصير 5 متر</h3>
+                        <div class="accessory-price">$25</div>
+                        <p class="accessory-description">كابل قصير للتركيب القريب من الجهاز</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>طول 5 متر</li>
+                                <li>مرن وسهل الاستخدام</li>
+                                <li>جودة عالية</li>
+                                <li>سعر مناسب</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('cable-5m', 'كابل قصير 5 متر', '$25')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('cable-5m')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mount Accessories -->
+                <div class="accessory-card" data-category="mounts">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="حامل معدني">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الحوامل</div>
+                        <h3 class="accessory-title">حامل معدني قوي</h3>
+                        <div class="accessory-price">$80</div>
+                        <p class="accessory-description">حامل معدني قوي لتركيب الجهاز على السطح</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>مصنوع من الفولاذ المقاوم للصدأ</li>
+                                <li>مقاوم للرياح القوية</li>
+                                <li>سهولة التركيب</li>
+                                <li>ضمان لمدة سنتين</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('mount-steel', 'حامل معدني قوي', '$80')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('mount-steel')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accessory-card" data-category="mounts">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="حامل قابل للتعديل">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الحوامل</div>
+                        <h3 class="accessory-title">حامل قابل للتعديل</h3>
+                        <div class="accessory-price">$120</div>
+                        <p class="accessory-description">حامل قابل للتعديل لسهولة توجيه الهوائي</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>قابل للتعديل بسهولة</li>
+                                <li>مقاوم للعوامل الجوية</li>
+                                <li>تركيب سهل</li>
+                                <li>مقاوم للاهتزاز</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('mount-adjustable', 'حامل قابل للتعديل', '$120')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('mount-adjustable')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Router Accessories -->
+                <div class="accessory-card" data-category="routers">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="جهاز توجيه إضافي">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">أجهزة التوجيه</div>
+                        <h3 class="accessory-title">جهاز توجيه إضافي</h3>
+                        <div class="accessory-price">$200</div>
+                        <p class="accessory-description">جهاز توجيه إضافي لتوسيع نطاق الشبكة</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>توسيع نطاق الشبكة</li>
+                                <li>سرعة عالية</li>
+                                <li>سهولة الإعداد</li>
+                                <li>دعم WiFi 6</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('router-extra', 'جهاز توجيه إضافي', '$200')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('router-extra')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool Accessories -->
+                <div class="accessory-card" data-category="tools">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="أدوات التركيب">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الأدوات</div>
+                        <h3 class="accessory-title">أدوات التركيب</h3>
+                        <div class="accessory-price">$35</div>
+                        <p class="accessory-description">مجموعة أدوات شاملة لتركيب أجهزة ستارلينك</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>مجموعة شاملة من الأدوات</li>
+                                <li>جودة عالية</li>
+                                <li>سهولة الاستخدام</li>
+                                <li>حقيبة حمل</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('tools-set', 'أدوات التركيب', '$35')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('tools-set')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accessory-card" data-category="tools">
+                    <div class="accessory-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="مقياس الإشارة">
+                    </div>
+                    <div class="accessory-info">
+                        <div class="accessory-category">الأدوات</div>
+                        <h3 class="accessory-title">مقياس الإشارة</h3>
+                        <div class="accessory-price">$60</div>
+                        <p class="accessory-description">جهاز لقياس قوة إشارة ستارلينك</p>
+                        <div class="accessory-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>قياس دقيق للإشارة</li>
+                                <li>شاشة رقمية</li>
+                                <li>سهولة الاستخدام</li>
+                                <li>بطارية طويلة الأمد</li>
+                            </ul>
+                        </div>
+                        <div class="accessory-actions">
+                            <button class="btn-add-cart" onclick="addToCart('signal-meter', 'مقياس الإشارة', '$60')">
+                                <i class="fas fa-shopping-cart"></i> أضف للسلة
+                            </button>
+                            <button class="btn-details" onclick="showAccessoryDetails('signal-meter')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compatibility Section -->
+    <section class="compatibility-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">التوافق مع الأجهزة</h2>
+            <div class="compatibility-grid">
+                <div class="compatibility-card">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>أجهزة المنازل</h3>
+                    <p>جميع الملحقات متوافقة مع أجهزة ستارلينك للمنازل</p>
+                </div>
+                <div class="compatibility-card">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>أجهزة السيارات</h3>
+                    <p>ملحقات خاصة متوافقة مع أجهزة ستارلينك للسيارات</p>
+                </div>
+                <div class="compatibility-card">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>أجهزة الأعمال</h3>
+                    <p>حلول متقدمة لأجهزة ستارلينك التجارية</p>
+                </div>
+                <div class="compatibility-card">
+                    <div class="compatibility-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>أجهزة الطائرات</h3>
+                    <p>ملحقات متخصصة للطيران التجاري</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Shopping Cart (shared with devices page)
+        let cart = [];
+        let cartCount = 0;
+
+        function addToCart(accessoryId, accessoryName, price) {
+            const existingItem = cart.find(item => item.id === accessoryId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: accessoryId,
+                    name: accessoryName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            cartCount += 1;
+            updateCartCount();
+            
+            // Show success message
+            showNotification(`${accessoryName} تم إضافته للسلة`, 'success');
+        }
+
+        function updateCartCount() {
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#4CAF50' : '#f44336'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 10000;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function showAccessoryDetails(accessoryId) {
+            const accessoryDetails = {
+                'antenna-extra': {
+                    title: 'هوائي إضافي',
+                    description: 'هوائي إضافي لتحسين الإشارة في المناطق الضعيفة',
+                    features: [
+                        'تحسين الإشارة بنسبة 30%',
+                        'مقاوم للعوامل الجوية',
+                        'سهولة التركيب',
+                        'ضمان لمدة سنة',
+                        'تصميم مضغوط',
+                        'مواد عالية الجودة'
+                    ],
+                    specifications: {
+                        'الوزن': '2.5 كيلوغرام',
+                        'الأبعاد': '30 × 30 × 10 سم',
+                        'درجة الحرارة': '-40°C إلى +60°C',
+                        'الرطوبة': '0% إلى 100%',
+                        'الضمان': '12 شهر'
+                    }
+                }
+            };
+            
+            const accessory = accessoryDetails[accessoryId];
+            if (accessory) {
+                let details = `${accessory.title}\n\n${accessory.description}\n\nالمميزات:\n`;
+                accessory.features.forEach(feature => {
+                    details += `• ${feature}\n`;
+                });
+                details += '\nالمواصفات:\n';
+                Object.entries(accessory.specifications).forEach(([key, value]) => {
+                    details += `${key}: ${value}\n`;
+                });
+                alert(details);
+            }
+        }
+
+        // Search functionality
+        function searchAccessories() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const accessoryCards = document.querySelectorAll('.accessory-card');
+            
+            accessoryCards.forEach(card => {
+                const title = card.querySelector('.accessory-title').textContent.toLowerCase();
+                const description = card.querySelector('.accessory-description').textContent.toLowerCase();
+                const category = card.querySelector('.accessory-category').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Category filter functionality
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                const category = tab.getAttribute('data-category');
+                const accessoryCards = document.querySelectorAll('.accessory-card');
+                
+                accessoryCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchAccessories();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اشتراكات ستارلينك - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .subscriptions-page {
+            padding-top: 100px;
+        }
+        .subscriptions-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .subscriptions-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .subscriptions-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .subscriptions-section {
+            padding: 80px 0;
+        }
+        .subscription-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .subscription-tab {
+            padding: 12px 25px;
+            border: 2px solid #1e3c72;
+            background: transparent;
+            color: #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .subscription-tab.active,
+        .subscription-tab:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .subscriptions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .subscription-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .subscription-card:hover {
+            transform: translateY(-10px);
+        }
+        .subscription-card.featured {
+            border: 3px solid #ffd700;
+            transform: scale(1.05);
+        }
+        .subscription-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        .subscription-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .subscription-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .subscription-type {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        .subscription-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .subscription-price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .subscription-period {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        .subscription-body {
+            padding: 2rem;
+        }
+        .subscription-description {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .subscription-features {
+            margin-bottom: 2rem;
+        }
+        .subscription-features h4 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .subscription-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .subscription-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        .subscription-features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .subscription-actions {
+            text-align: center;
+        }
+        .btn-subscribe {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        .btn-subscribe:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .btn-contact {
+            background: transparent;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-contact:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .comparison-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .comparison-table th {
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+        }
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+        .feature-check {
+            color: #4CAF50;
+            font-size: 1.2rem;
+        }
+        .feature-cross {
+            color: #f44336;
+            font-size: 1.2rem;
+        }
+        .custom-subscription {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+        }
+        .custom-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: #ffd700;
+            color: #1e3c72;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+        .faq-section {
+            padding: 80px 0;
+        }
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+            line-height: 1.6;
+            display: none;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-icon.rotated {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link active">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Subscriptions Hero -->
+    <section class="subscriptions-hero">
+        <div class="container">
+            <h1>اشتراكات ستارلينك</h1>
+            <p>اختر الخطة المناسبة لاحتياجاتك واستمتع بأفضل تجربة إنترنت</p>
+        </div>
+    </section>
+
+    <!-- Subscriptions Section -->
+    <section class="subscriptions-section">
+        <div class="container">
+            <div class="subscription-tabs">
+                <button class="subscription-tab active" data-type="all">جميع الاشتراكات</button>
+                <button class="subscription-tab" data-type="home">المنازل</button>
+                <button class="subscription-tab" data-type="business">الأعمال</button>
+                <button class="subscription-tab" data-type="rural">المناطق الريفية</button>
+            </div>
+
+            <div class="subscriptions-grid" id="subscriptionsGrid">
+                <!-- Basic Plan -->
+                <div class="subscription-card" data-type="home">
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة أساسية</div>
+                        <h3 class="subscription-title">ستارلينك الأساسي</h3>
+                        <div class="subscription-price">$50</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">مثالية للاستخدام المنزلي العادي</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 50 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني 24/7</li>
+                                <li>تطبيق ذكي للتحكم</li>
+                                <li>ضمان لمدة سنة</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('basic', 'ستارلينك الأساسي', '$50')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('basic')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="subscription-card featured" data-type="home">
+                    <div class="subscription-badge">الأكثر شعبية</div>
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة قياسية</div>
+                        <h3 class="subscription-title">ستارلينك القياسي</h3>
+                        <div class="subscription-price">$80</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">الأفضل للعائلات والاستخدام المتوسط</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 150 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض جداً</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني أولوية</li>
+                                <li>تطبيق ذكي متقدم</li>
+                                <li>ضمان لمدة سنتين</li>
+                                <li>دعم متعدد الأجهزة</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('standard', 'ستارلينك القياسي', '$80')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('standard')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="subscription-card" data-type="business">
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة مميزة</div>
+                        <h3 class="subscription-title">ستارلينك المميز</h3>
+                        <div class="subscription-price">$120</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">مثالية للشركات والأعمال</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 300 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض جداً</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني مخصص</li>
+                                <li>تطبيق إدارة متقدم</li>
+                                <li>ضمان لمدة 3 سنوات</li>
+                                <li>دعم متعدد الأجهزة</li>
+                                <li>تقارير مفصلة</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('premium', 'ستارلينك المميز', '$120')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('premium')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rural Plan -->
+                <div class="subscription-card" data-type="rural">
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة ريفية</div>
+                        <h3 class="subscription-title">ستارلينك الريفي</h3>
+                        <div class="subscription-price">$40</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">مصممة خصيصاً للمناطق الريفية</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 25 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني متخصص</li>
+                                <li>تطبيق بسيط وسهل</li>
+                                <li>ضمان لمدة سنة</li>
+                                <li>أسعار مدعومة</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('rural', 'ستارلينك الريفي', '$40')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('rural')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="subscription-card" data-type="business">
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة تجارية</div>
+                        <h3 class="subscription-title">ستارلينك التجاري</h3>
+                        <div class="subscription-price">$200</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">للشركات الكبيرة والمؤسسات</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 500 ميجابت/ثانية</li>
+                                <li>زمن استجابة منخفض جداً</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني مخصص 24/7</li>
+                                <li>منصة إدارة متقدمة</li>
+                                <li>ضمان لمدة 5 سنوات</li>
+                                <li>دعم متعدد الأجهزة</li>
+                                <li>تقارير مفصلة</li>
+                                <li>دعم تقني مخصص</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('business', 'ستارلينك التجاري', '$200')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('business')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="subscription-card" data-type="business">
+                    <div class="subscription-header">
+                        <div class="subscription-type">خطة المؤسسات</div>
+                        <h3 class="subscription-title">ستارلينك المؤسسات</h3>
+                        <div class="subscription-price">$500</div>
+                        <div class="subscription-period">شهرياً</div>
+                    </div>
+                    <div class="subscription-body">
+                        <p class="subscription-description">للحكومات والمؤسسات الكبيرة</p>
+                        <div class="subscription-features">
+                            <h4>المميزات:</h4>
+                            <ul>
+                                <li>سرعة تصل إلى 1 جيجابت/ثانية</li>
+                                <li>زمن استجابة منخفض جداً</li>
+                                <li>استخدام غير محدود</li>
+                                <li>دعم فني مخصص 24/7</li>
+                                <li>منصة إدارة متقدمة</li>
+                                <li>ضمان لمدة 10 سنوات</li>
+                                <li>دعم متعدد الأجهزة</li>
+                                <li>تقارير مفصلة</li>
+                                <li>دعم تقني مخصص</li>
+                                <li>أمان متقدم</li>
+                            </ul>
+                        </div>
+                        <div class="subscription-actions">
+                            <button class="btn-subscribe" onclick="subscribeToPlan('enterprise', 'ستارلينك المؤسسات', '$500')">
+                                اشترك الآن
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('enterprise')">
+                                تواصل مع المبيعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">مقارنة الخطط</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المميزة</th>
+                            <th>الأساسي</th>
+                            <th>القياسي</th>
+                            <th>المميز</th>
+                            <th>التجاري</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>السرعة</td>
+                            <td>50 ميجابت/ث</td>
+                            <td>150 ميجابت/ث</td>
+                            <td>300 ميجابت/ث</td>
+                            <td>500 ميجابت/ث</td>
+                        </tr>
+                        <tr>
+                            <td>زمن الاستجابة</td>
+                            <td>منخفض</td>
+                            <td>منخفض جداً</td>
+                            <td>منخفض جداً</td>
+                            <td>منخفض جداً</td>
+                        </tr>
+                        <tr>
+                            <td>الاستخدام</td>
+                            <td>غير محدود</td>
+                            <td>غير محدود</td>
+                            <td>غير محدود</td>
+                            <td>غير محدود</td>
+                        </tr>
+                        <tr>
+                            <td>الدعم الفني</td>
+                            <td>24/7</td>
+                            <td>أولوية</td>
+                            <td>مخصص</td>
+                            <td>مخصص 24/7</td>
+                        </tr>
+                        <tr>
+                            <td>الضمان</td>
+                            <td>سنة واحدة</td>
+                            <td>سنتان</td>
+                            <td>3 سنوات</td>
+                            <td>5 سنوات</td>
+                        </tr>
+                        <tr>
+                            <td>التقارير</td>
+                            <td><span class="feature-cross">✗</span></td>
+                            <td><span class="feature-cross">✗</span></td>
+                            <td><span class="feature-check">✓</span></td>
+                            <td><span class="feature-check">✓</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Subscription Section -->
+    <section class="custom-subscription">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">اشتراك مخصص</h2>
+            <div class="custom-form">
+                <h3 style="text-align: center; margin-bottom: 2rem;">احصل على خطة مخصصة لاحتياجاتك</h3>
+                <form id="customSubscriptionForm">
+                    <div class="form-group">
+                        <label for="companyName">اسم الشركة/المؤسسة</label>
+                        <input type="text" id="companyName" name="companyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactName">اسم المسؤول</label>
+                        <input type="text" id="contactName" name="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subscriptionType">نوع الاشتراك المطلوب</label>
+                        <select id="subscriptionType" name="subscriptionType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="home">منزلي</option>
+                            <option value="business">تجاري</option>
+                            <option value="enterprise">مؤسسي</option>
+                            <option value="custom">مخصص</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="requirements">متطلبات خاصة</label>
+                        <textarea id="requirements" name="requirements" placeholder="اكتب متطلباتك الخاصة هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">الأسئلة الشائعة</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>كيف يمكنني تغيير خطتي الحالية؟</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>يمكنك تغيير خطتك في أي وقت من خلال تطبيق ستارلينك أو بالاتصال بفريق الدعم الفني. التغيير سيكون ساري المفعول من بداية دورة الفوترة التالية.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>هل يمكنني إلغاء اشتراكي في أي وقت؟</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، يمكنك إلغاء اشتراكك في أي وقت بدون رسوم إضافية. ستحتفظ بالخدمة حتى نهاية دورة الفوترة الحالية.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>ما هي طرق الدفع المتاحة؟</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نقبل جميع طرق الدفع الرئيسية بما في ذلك البطاقات الائتمانية، التحويل البنكي، والدفع النقدي في مراكزنا المعتمدة.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>هل هناك فترة تجريبية مجانية؟</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، نقدم فترة تجريبية مجانية لمدة 30 يوم لجميع الخطط الجديدة. يمكنك إلغاء الاشتراك خلال هذه الفترة بدون أي رسوم.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>ما هي سرعة الإنترنت المتوقعة؟</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>تختلف السرعة حسب الخطة المختارة والموقع. بشكل عام، يمكنك توقع سرعات تتراوح بين 25-500 ميجابت في الثانية حسب خطتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Subscription functionality
+        function subscribeToPlan(planId, planName, price) {
+            const confirmation = confirm(`هل تريد الاشتراك في ${planName} بسعر ${price} شهرياً؟`);
+            if (confirmation) {
+                alert('تم إرسال طلب الاشتراك بنجاح! سيتواصل معك فريق المبيعات قريباً.');
+                // Here you would typically redirect to a payment page or subscription form
+            }
+        }
+
+        function contactSales(planId) {
+            alert('سيتم توجيهك إلى صفحة التواصل مع فريق المبيعات...');
+            // Here you would typically redirect to a contact form or open a chat
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.subscription-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.subscription-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                const type = tab.getAttribute('data-type');
+                const subscriptionCards = document.querySelectorAll('.subscription-card');
+                
+                subscriptionCards.forEach(card => {
+                    if (type === 'all' || card.getAttribute('data-type') === type) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // FAQ functionality
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(faq => faq.classList.remove('active'));
+                document.querySelectorAll('.faq-icon').forEach(ic => ic.classList.remove('rotated'));
+                
+                // Open current FAQ
+                answer.classList.add('active');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // Custom subscription form
+        document.getElementById('customSubscriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validate form
+            if (!data.companyName || !data.contactName || !data.email || !data.phone || !data.subscriptionType) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('تم إرسال طلب الاشتراك المخصص بنجاح! سيتواصل معك فريق المبيعات خلال 24 ساعة.');
+            this.reset();
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوكلاء المعتمدون - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .agents-page {
+            padding-top: 100px;
+        }
+        .agents-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .agents-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .agents-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .search-section {
+            background: white;
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .search-input:focus {
+            border-color: #1e3c72;
+        }
+        .search-btn {
+            padding: 15px 30px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .search-btn:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .filter-section {
+            padding: 40px 0;
+            background: #f8f9fa;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #1e3c72;
+            background: transparent;
+            color: #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .agents-section {
+            padding: 60px 0;
+        }
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .agent-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .agent-card:hover {
+            transform: translateY(-5px);
+        }
+        .agent-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .agent-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .agent-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .agent-info {
+            padding: 1.5rem;
+        }
+        .agent-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+        .agent-title {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .agent-location {
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .agent-phone {
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .agent-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .agent-rating i {
+            color: #ffd700;
+        }
+        .agent-rating span {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .agent-services {
+            margin-bottom: 1.5rem;
+        }
+        .agent-services h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .agent-services ul {
+            list-style: none;
+            padding: 0;
+        }
+        .agent-services li {
+            padding: 0.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .agent-services li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .agent-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-contact {
+            flex: 1;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-contact:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .btn-details {
+            background: transparent;
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-details:hover {
+            background: #1e3c72;
+            color: white;
+        }
+        .map-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 500px;
+            position: relative;
+        }
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .map-marker {
+            position: absolute;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .map-marker:hover {
+            background: #ff5252;
+            transform: scale(1.1);
+        }
+        .map-marker:nth-child(1) { top: 20%; left: 30%; }
+        .map-marker:nth-child(2) { top: 40%; left: 60%; }
+        .map-marker:nth-child(3) { top: 60%; left: 25%; }
+        .map-marker:nth-child(4) { top: 70%; left: 70%; }
+        .stats-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 80px 0;
+            color: white;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .become-agent {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .become-agent-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .become-agent h2 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+        .become-agent p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .requirement-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .requirement-icon {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .requirement-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .requirement-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .btn-apply {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        .btn-apply:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link active">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Agents Hero -->
+    <section class="agents-hero">
+        <div class="container">
+            <h1>الوكلاء المعتمدون</h1>
+            <p>اكتشف شبكة الوكلاء المعتمدين في جميع أنحاء تشاد للحصول على أفضل خدمة</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <h2>ابحث عن وكيل قريب منك</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث بالاسم أو المدينة...">
+                <button class="search-btn" onclick="searchAgents()">
+                    <i class="fas fa-search"></i> بحث
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">جميع المناطق</button>
+                <button class="filter-btn" data-filter="ndjamena">انجمينا</button>
+                <button class="filter-btn" data-filter="moundou">موندو</button>
+                <button class="filter-btn" data-filter="sarh">ساره</button>
+                <button class="filter-btn" data-filter="abeche">أبيشي</button>
+                <button class="filter-btn" data-filter="faya">فايا</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section class="agents-section">
+        <div class="container">
+            <div class="agents-grid" id="agentsGrid">
+                <!-- Agent 1 -->
+                <div class="agent-card" data-region="ndjamena">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">أحمد محمد</h3>
+                        <p class="agent-title">وكيل معتمد - انجمينا</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>انجمينا - حي شارع الرئيسي</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 123 456 789</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (127 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('ahmed-mohamed')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('ahmed-mohamed')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 2 -->
+                <div class="agent-card" data-region="moundou">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">فاطمة علي</h3>
+                        <p class="agent-title">وكيلة معتمدة - موندو</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>موندو - حي المركز التجاري</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 987 654 321</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (89 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                                <li>التدريب</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('fatima-ali')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('fatima-ali')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 3 -->
+                <div class="agent-card" data-region="sarh">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">محمد حسن</h3>
+                        <p class="agent-title">وكيل معتمد - ساره</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>ساره - حي السوق الكبير</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 555 123 456</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8 (156 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('mohamed-hassan')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('mohamed-hassan')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 4 -->
+                <div class="agent-card" data-region="abeche">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">عبد الرحمن إبراهيم</h3>
+                        <p class="agent-title">وكيل معتمد - أبيشي</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>أبيشي - حي السوق المركزي</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 777 888 999</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.7 (98 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                                <li>التدريب</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('abdulrahman-ibrahim')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('abdulrahman-ibrahim')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 5 -->
+                <div class="agent-card" data-region="faya">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">خديجة أحمد</h3>
+                        <p class="agent-title">وكيلة معتمدة - فايا</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>فايا - حي المركز</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 333 444 555</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (67 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('khadija-ahmed')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('khadija-ahmed')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent 6 -->
+                <div class="agent-card" data-region="ndjamena">
+                    <div class="agent-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="الوكيل">
+                        <div class="agent-badge">معتمد</div>
+                    </div>
+                    <div class="agent-info">
+                        <h3 class="agent-name">يوسف محمد</h3>
+                        <p class="agent-title">وكيل معتمد - انجمينا</p>
+                        <div class="agent-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>انجمينا - حي الجامعة</span>
+                        </div>
+                        <div class="agent-phone">
+                            <i class="fas fa-phone"></i>
+                            <span>+235 111 222 333</span>
+                        </div>
+                        <div class="agent-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.8 (203 تقييم)</span>
+                        </div>
+                        <div class="agent-services">
+                            <h4>الخدمات:</h4>
+                            <ul>
+                                <li>بيع الأجهزة</li>
+                                <li>الصيانة</li>
+                                <li>التركيب</li>
+                                <li>الدعم الفني</li>
+                                <li>التدريب</li>
+                                <li>الاستشارات</li>
+                            </ul>
+                        </div>
+                        <div class="agent-actions">
+                            <button class="btn-contact" onclick="contactAgent('youssef-mohamed')">
+                                <i class="fas fa-phone"></i> اتصل
+                            </button>
+                            <button class="btn-details" onclick="showAgentDetails('youssef-mohamed')">
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">خريطة الوكلاء</h2>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div>
+                        <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>خريطة تفاعلية لمواقع الوكلاء</p>
+                        <p style="font-size: 1rem; opacity: 0.8;">انقر على العلامات لرؤية تفاصيل الوكيل</p>
+                    </div>
+                </div>
+                <div class="map-marker" onclick="showAgentDetails('ahmed-mohamed')">أحمد محمد</div>
+                <div class="map-marker" onclick="showAgentDetails('fatima-ali')">فاطمة علي</div>
+                <div class="map-marker" onclick="showAgentDetails('mohamed-hassan')">محمد حسن</div>
+                <div class="map-marker" onclick="showAgentDetails('abdulrahman-ibrahim')">عبد الرحمن</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">إحصائيات الوكلاء</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">وكيل معتمد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">مدينة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">عميل راضي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">معدل الرضا</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become Agent Section -->
+    <section class="become-agent">
+        <div class="container">
+            <div class="become-agent-content">
+                <h2>كن وكيلاً معتمداً</h2>
+                <p>انضم إلى شبكة الوكلاء المعتمدين لستارلينك في تشاد وكن جزءاً من أكبر مجتمع دعم فني في البلاد</p>
+                
+                <div class="requirements">
+                    <div class="requirement-card">
+                        <div class="requirement-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>المؤهلات</h3>
+                        <p>شهادة تقنية أو خبرة في مجال الاتصالات</p>
+                    </div>
+                    <div class="requirement-card">
+                        <div class="requirement-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>المعدات</h3>
+                        <p>أدوات الصيانة والتركيب المطلوبة</p>
+                    </div>
+                    <div class="requirement-card">
+                        <div class="requirement-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>المكان</h3>
+                        <p>مكان مناسب لاستقبال العملاء</p>
+                    </div>
+                    <div class="requirement-card">
+                        <div class="requirement-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>الالتزام</h3>
+                        <p>الالتزام بمعايير الجودة والخدمة</p>
+                    </div>
+                </div>
+                
+                <button class="btn-apply" onclick="applyAsAgent()">
+                    <i class="fas fa-file-alt"></i> قدم طلبك الآن
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Agent functionality
+        function contactAgent(agentId) {
+            const agentDetails = {
+                'ahmed-mohamed': { name: 'أحمد محمد', phone: '+235 123 456 789' },
+                'fatima-ali': { name: 'فاطمة علي', phone: '+235 987 654 321' },
+                'mohamed-hassan': { name: 'محمد حسن', phone: '+235 555 123 456' },
+                'abdulrahman-ibrahim': { name: 'عبد الرحمن إبراهيم', phone: '+235 777 888 999' },
+                'khadija-ahmed': { name: 'خديجة أحمد', phone: '+235 333 444 555' },
+                'youssef-mohamed': { name: 'يوسف محمد', phone: '+235 111 222 333' }
+            };
+            
+            const agent = agentDetails[agentId];
+            if (agent) {
+                const confirmation = confirm(`هل تريد الاتصال بـ ${agent.name} على الرقم ${agent.phone}؟`);
+                if (confirmation) {
+                    // Here you would typically initiate a phone call
+                    alert('سيتم توجيهك إلى تطبيق الهاتف...');
+                }
+            }
+        }
+
+        function showAgentDetails(agentId) {
+            const agentDetails = {
+                'ahmed-mohamed': {
+                    name: 'أحمد محمد',
+                    title: 'وكيل معتمد - انجمينا',
+                    location: 'انجمينا - حي شارع الرئيسي',
+                    phone: '+235 123 456 789',
+                    email: 'ahmed@starlinkchad.com',
+                    rating: '5.0',
+                    reviews: '127',
+                    services: ['بيع الأجهزة', 'الصيانة', 'التركيب', 'الدعم الفني'],
+                    experience: '5 سنوات',
+                    workingHours: '8:00 ص - 6:00 م',
+                    languages: ['العربية', 'الفرنسية', 'الإنجليزية']
+                }
+            };
+            
+            const agent = agentDetails[agentId];
+            if (agent) {
+                let details = `${agent.name}\n`;
+                details += `${agent.title}\n\n`;
+                details += `الموقع: ${agent.location}\n`;
+                details += `الهاتف: ${agent.phone}\n`;
+                details += `البريد الإلكتروني: ${agent.email}\n`;
+                details += `التقييم: ${agent.rating} (${agent.reviews} تقييم)\n`;
+                details += `الخبرة: ${agent.experience}\n`;
+                details += `ساعات العمل: ${agent.workingHours}\n`;
+                details += `اللغات: ${agent.languages.join(', ')}\n\n`;
+                details += `الخدمات:\n`;
+                agent.services.forEach(service => {
+                    details += `• ${service}\n`;
+                });
+                
+                alert(details);
+            }
+        }
+
+        function applyAsAgent() {
+            const confirmation = confirm('هل تريد التقدم لتصبح وكيلاً معتمداً لستارلينك؟');
+            if (confirmation) {
+                alert('سيتم توجيهك إلى نموذج التقديم...');
+                // Here you would typically redirect to an application form
+            }
+        }
+
+        // Search functionality
+        function searchAgents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const agentCards = document.querySelectorAll('.agent-card');
+            
+            agentCards.forEach(card => {
+                const name = card.querySelector('.agent-name').textContent.toLowerCase();
+                const location = card.querySelector('.agent-location span').textContent.toLowerCase();
+                const title = card.querySelector('.agent-title').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || location.includes(searchTerm) || title.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                const agentCards = document.querySelectorAll('.agent-card');
+                
+                agentCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-region') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchAgents();
+            }
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

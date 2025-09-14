@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات تصميم المواقع - ستارلينك تشاد</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .web-design-page {
+            padding-top: 100px;
+        }
+        .web-design-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .web-design-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .web-design-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .services-section {
+            padding: 80px 0;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        .service-features li {
+            padding: 0.3rem 0;
+            color: #666;
+        }
+        .service-features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .btn-service {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-service:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .portfolio-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+        .portfolio-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+        .portfolio-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+        .portfolio-category {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .portfolio-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .portfolio-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .tech-tag {
+            background: #e9ecef;
+            color: #1e3c72;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .portfolio-link {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .portfolio-link:hover {
+            color: #2a5298;
+        }
+        .process-section {
+            padding: 80px 0;
+        }
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1e3c72;
+            transform: translateX(-50%);
+        }
+        .process-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+        .process-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+        }
+        .process-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+        }
+        .process-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .process-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+        .process-item:nth-child(odd) .process-content::before {
+            right: -20px;
+            border-left-color: white;
+        }
+        .process-item:nth-child(even) .process-content::before {
+            left: -20px;
+            border-right-color: white;
+        }
+        .process-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #1e3c72;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .process-number {
+            color: #1e3c72;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .process-title {
+            color: #1e3c72;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .process-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        .pricing-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        .pricing-card.featured {
+            border: 3px solid #ffd700;
+            transform: scale(1.05);
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .pricing-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .pricing-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-period {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        .pricing-body {
+            padding: 2rem;
+        }
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+        }
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+        .pricing-features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+        .btn-pricing {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-pricing:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .contact-section {
+            padding: 80px 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .contact-item i {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            width: 30px;
+        }
+        .contact-item div h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        .contact-item div p {
+            color: #666;
+            margin: 0;
+        }
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-form h3 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1e3c72;
+        }
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+        }
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-cta {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #ffd700;
+            color: #1e3c72;
+        }
+        .btn-primary:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3c72;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-timeline::before {
+                left: 20px;
+            }
+            .process-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 3rem;
+                padding-right: 0;
+            }
+            .process-dot {
+                left: 20px;
+            }
+            .process-item:nth-child(odd) .process-content::before,
+            .process-item:nth-child(even) .process-content::before {
+                left: -20px;
+                border-right-color: white;
+                border-left-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-satellite"></i>
+                    <span>ستارلينك تشاد</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                    <li><a href="devices.html" class="nav-link">الأجهزة</a></li>
+                    <li><a href="accessories.html" class="nav-link">الملحقات</a></li>
+                    <li><a href="subscriptions.html" class="nav-link">الاشتراكات</a></li>
+                    <li><a href="agents.html" class="nav-link">الوكلاء</a></li>
+                    <li><a href="support.html" class="nav-link">الدعم الفني</a></li>
+                    <li><a href="about-chad.html" class="nav-link">عن تشاد</a></li>
+                    <li><a href="partners.html" class="nav-link">الشركاء</a></li>
+                    <li><a href="tips.html" class="nav-link">النصائح</a></li>
+                    <li><a href="web-design.html" class="nav-link active">تصميم المواقع</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Web Design Hero -->
+    <section class="web-design-hero">
+        <div class="container">
+            <h1>خدمات تصميم المواقع</h1>
+            <p>نقدم خدمات تصميم وتطوير المواقع الإلكترونية باستخدام أحدث التقنيات والذكاء الاصطناعي</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تصميم المواقع</h3>
+                    <p>تصميم مواقع إلكترونية احترافية وجذابة تناسب جميع الأجهزة</p>
+                    <div class="service-price">$500 - $2000</div>
+                    <ul class="service-features">
+                        <li>تصميم متجاوب</li>
+                        <li>واجهة مستخدم حديثة</li>
+                        <li>تحسين محركات البحث</li>
+                        <li>سرعة تحميل عالية</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('web-design')">اختر الخدمة</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تطبيقات الجوال</h3>
+                    <p>تطوير تطبيقات جوال متقدمة لأنظمة iOS و Android</p>
+                    <div class="service-price">$1000 - $5000</div>
+                    <ul class="service-features">
+                        <li>تطبيقات أصلية</li>
+                        <li>تطبيقات هجينة</li>
+                        <li>واجهة مستخدم بديهية</li>
+                        <li>أداء عالي</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('mobile-apps')">اختر الخدمة</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>متاجر إلكترونية</h3>
+                    <p>إنشاء متاجر إلكترونية متكاملة مع أنظمة الدفع والدفع</p>
+                    <div class="service-price">$800 - $3000</div>
+                    <ul class="service-features">
+                        <li>نظام إدارة المنتجات</li>
+                        <li>أنظمة الدفع المتعددة</li>
+                        <li>إدارة الطلبات</li>
+                        <li>تقارير المبيعات</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('ecommerce')">اختر الخدمة</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>الذكاء الاصطناعي</h3>
+                    <p>دمج تقنيات الذكاء الاصطناعي في المواقع والتطبيقات</p>
+                    <div class="service-price">$1500 - $8000</div>
+                    <ul class="service-features">
+                        <li>دردشة ذكية</li>
+                        <li>توصيات شخصية</li>
+                        <li>تحليل البيانات</li>
+                        <li>أتمتة العمليات</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('ai')">اختر الخدمة</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>التسويق الرقمي</h3>
+                    <p>خدمات التسويق الرقمي والإعلان عبر الإنترنت</p>
+                    <div class="service-price">$300 - $1500</div>
+                    <ul class="service-features">
+                        <li>إعلانات Google</li>
+                        <li>إعلانات Facebook</li>
+                        <li>تحسين محركات البحث</li>
+                        <li>إدارة وسائل التواصل</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('digital-marketing')">اختر الخدمة</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>الصيانة والدعم</h3>
+                    <p>خدمات الصيانة والدعم الفني للمواقع والتطبيقات</p>
+                    <div class="service-price">$100 - $500/شهر</div>
+                    <ul class="service-features">
+                        <li>صيانة دورية</li>
+                        <li>تحديثات أمنية</li>
+                        <li>دعم فني 24/7</li>
+                        <li>نسخ احتياطية</li>
+                    </ul>
+                    <button class="btn-service" onclick="selectService('maintenance')">اختر الخدمة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">معرض أعمالنا</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="موقع تجاري">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">موقع تجاري متكامل</h3>
+                        <p class="portfolio-category">موقع تجاري</p>
+                        <p class="portfolio-description">موقع إلكتروني متكامل لشركة تجارية مع نظام إدارة المحتوى</p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PHP</span>
+                        </div>
+                        <a href="#" class="portfolio-link">عرض الموقع <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="متجر إلكتروني">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">متجر إلكتروني</h3>
+                        <p class="portfolio-category">متجر إلكتروني</p>
+                        <p class="portfolio-description">متجر إلكتروني متكامل مع أنظمة الدفع وإدارة المنتجات</p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">WooCommerce</span>
+                            <span class="tech-tag">WordPress</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">PayPal</span>
+                        </div>
+                        <a href="#" class="portfolio-link">عرض المتجر <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="تطبيق جوال">
+                    </div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">تطبيق جوال</h3>
+                        <p class="portfolio-category">تطبيق جوال</p>
+                        <p class="portfolio-description">تطبيق جوال متقدم مع واجهة مستخدم حديثة</p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">API</span>
+                        </div>
+                        <a href="#" class="portfolio-link">عرض التطبيق <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">عملية التطوير</h2>
+            <div class="process-timeline">
+                <div class="process-item">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">1</div>
+                        <h3 class="process-title">الاستشارة والتحليل</h3>
+                        <p class="process-description">نقوم بفهم احتياجاتك وتحليل متطلبات المشروع لتقديم الحل الأمثل</p>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">2</div>
+                        <h3 class="process-title">التصميم والمخططات</h3>
+                        <p class="process-description">نصمم واجهات المستخدم والمخططات التقنية للمشروع</p>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">3</div>
+                        <h3 class="process-title">التطوير والبرمجة</h3>
+                        <p class="process-description">نقوم بتطوير المشروع باستخدام أحدث التقنيات والأدوات</p>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">4</div>
+                        <h3 class="process-title">الاختبار والتحسين</h3>
+                        <p class="process-description">نختبر المشروع بدقة ونتأكد من عمله بشكل مثالي</p>
+                    </div>
+                </div>
+                <div class="process-item">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">5</div>
+                        <h3 class="process-title">التسليم والدعم</h3>
+                        <p class="process-description">نسلم المشروع مع دعم فني مستمر وخدمات الصيانة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">باقات الأسعار</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">الباقة الأساسية</h3>
+                        <div class="pricing-price">$500</div>
+                        <div class="pricing-period">للموقع الواحد</div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>تصميم متجاوب</li>
+                            <li>5 صفحات</li>
+                            <li>نموذج اتصال</li>
+                            <li>تحسين محركات البحث</li>
+                            <li>دعم لمدة شهر</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPricing('basic')">اختر الباقة</button>
+                    </div>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">الأكثر شعبية</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">الباقة المتقدمة</h3>
+                        <div class="pricing-price">$1200</div>
+                        <div class="pricing-period">للموقع الواحد</div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>تصميم متجاوب</li>
+                            <li>10 صفحات</li>
+                            <li>نظام إدارة المحتوى</li>
+                            <li>تحسين محركات البحث</li>
+                            <li>نموذج اتصال متقدم</li>
+                            <li>دعم لمدة 3 أشهر</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPricing('advanced')">اختر الباقة</button>
+                    </div>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">الباقة المميزة</h3>
+                        <div class="pricing-price">$2500</div>
+                        <div class="pricing-period">للموقع الواحد</div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>تصميم متجاوب</li>
+                            <li>صفحات غير محدودة</li>
+                            <li>نظام إدارة المحتوى</li>
+                            <li>تحسين محركات البحث</li>
+                            <li>نموذج اتصال متقدم</li>
+                            <li>تطبيق جوال</li>
+                            <li>دعم لمدة 6 أشهر</li>
+                        </ul>
+                        <button class="btn-pricing" onclick="selectPricing('premium')">اختر الباقة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: #1e3c72;">تواصل معنا</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>معلومات الاتصال</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>+235 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>webdesign@starlinkchad.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>انجمينا، تشاد</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>ساعات العمل</h4>
+                            <p>8:00 ص - 6:00 م</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>اطلب عرض سعر</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">نوع الخدمة</label>
+                            <select id="service" name="service" required>
+                                <option value="">اختر الخدمة</option>
+                                <option value="web-design">تصميم المواقع</option>
+                                <option value="mobile-apps">تطبيقات الجوال</option>
+                                <option value="ecommerce">متاجر إلكترونية</option>
+                                <option value="ai">الذكاء الاصطناعي</option>
+                                <option value="digital-marketing">التسويق الرقمي</option>
+                                <option value="maintenance">الصيانة والدعم</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">الميزانية المتوقعة</label>
+                            <select id="budget" name="budget">
+                                <option value="">اختر الميزانية</option>
+                                <option value="500-1000">$500 - $1000</option>
+                                <option value="1000-2500">$1000 - $2500</option>
+                                <option value="2500-5000">$2500 - $5000</option>
+                                <option value="5000+">$5000+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">وصف المشروع</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">إرسال الطلب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>ابدأ مشروعك الرقمي اليوم</h2>
+            <p>احصل على موقع إلكتروني احترافي يساعدك في نمو أعمالك</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn-cta btn-primary">اطلب عرض سعر</a>
+                <a href="#portfolio" class="btn-cta btn-secondary">عرض أعمالنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ستارلينك تشاد</h3>
+                    <p>أكبر مجتمع دعم فني لأجهزة ستارلينك في تشاد</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="devices.html">الأجهزة</a></li>
+                        <li><a href="accessories.html">الملحقات</a></li>
+                        <li><a href="subscriptions.html">الاشتراكات</a></li>
+                        <li><a href="agents.html">الوكلاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="support.html">الدعم الفني</a></li>
+                        <li><a href="tips.html">النصائح</a></li>
+                        <li><a href="about-chad.html">عن تشاد</a></li>
+                        <li><a href="partners.html">الشركاء</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>اتصل بنا</h4>
+                    <p><i class="fas fa-phone"></i> +235 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@starlinkchad.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> انجمينا، تشاد</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ستارلينك تشاد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Service selection
+        function selectService(serviceId) {
+            const serviceNames = {
+                'web-design': 'تصميم المواقع',
+                'mobile-apps': 'تطبيقات الجوال',
+                'ecommerce': 'متاجر إلكترونية',
+                'ai': 'الذكاء الاصطناعي',
+                'digital-marketing': 'التسويق الرقمي',
+                'maintenance': 'الصيانة والدعم'
+            };
+            
+            const serviceName = serviceNames[serviceId];
+            const confirmation = confirm(`هل تريد اختيار خدمة ${serviceName}؟`);
+            if (confirmation) {
+                // Scroll to contact form
+                document.getElementById('contactForm').scrollIntoView({ behavior: 'smooth' });
+                // Pre-fill service in form
+                document.getElementById('service').value = serviceId;
+            }
+        }
+
+        // Pricing selection
+        function selectPricing(pricingId) {
+            const pricingNames = {
+                'basic': 'الباقة الأساسية',
+                'advanced': 'الباقة المتقدمة',
+                'premium': 'الباقة المميزة'
+            };
+            
+            const pricingName = pricingNames[pricingId];
+            const confirmation = confirm(`هل تريد اختيار ${pricingName}؟`);
+            if (confirmation) {
+                // Scroll to contact form
+                document.getElementById('contactForm').scrollIntoView({ behavior: 'smooth' });
+                // Pre-fill budget in form
+                const budgetMapping = {
+                    'basic': '500-1000',
+                    'advanced': '1000-2500',
+                    'premium': '2500-5000'
+                };
+                document.getElementById('budget').value = budgetMapping[pricingId];
+            }
+        }
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validate form
+            if (!data.name || !data.email || !data.service || !data.message) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Simulate form submission
+            alert('تم إرسال طلبك بنجاح! سيتواصل معك فريقنا خلال 24 ساعة.');
+            this.reset();
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .portfolio-item, .process-item, .pricing-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Add hover effects to portfolio items
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
